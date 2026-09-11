@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree Style Tabs</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="bar">
+    <input id="filter" type="search" placeholder="Filter tabs" autocomplete="off" spellcheck="false">
+    <button id="fold" class="tool" title="Collapse every branch" aria-label="Collapse every branch">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10l4-3.5"/></svg>
+    </button>
+    <button id="newtab" class="tool" title="New tab" aria-label="New tab">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg>
+    </button>
+  </header>
+
+  <ul id="tree" class="tree" role="tree" aria-label="Tabs"></ul>
+
+  <p id="empty" class="empty" hidden>No tab matches that.</p>
+
+  <div id="menu" class="menu" role="menu" hidden></div>
+
+  <template id="row-tpl">
+    <li class="row" role="treeitem" draggable="true">
+      <button class="twisty" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 4l4 4-4 4"/></svg></button>
+      <img class="icon" alt="">
+      <span class="label"></span>
+      <span class="count"></span>
+      <button class="close" tabindex="-1" title="Close tab" aria-label="Close tab">
+        <svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>
+      </button>
+    </li>
+  </template>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
