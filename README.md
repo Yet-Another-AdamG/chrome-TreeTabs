@@ -4,9 +4,8 @@ A tab tree in Chrome's side panel, in the spirit of [piroor/treestyletab](https:
 Tabs you open from another tab nest underneath it, branches fold, and dragging a
 tab in the sidebar re-parents it.
 
-This is a fresh implementation, not a port. Tree Style Tab is a large Firefox
-extension built on APIs Chrome doesn't have, so the parts that could carry over
-are the ideas rather than the code.
+This is a fresh implementation. Tree Style Tab is a large Firefox
+extension built on APIs Chrome doesn't have, so this is inspired by and couldn't be just copied over.
 
 ## Install
 
@@ -32,8 +31,8 @@ Chrome 116 or newer.
 | <kbd>←</kbd> <kbd>→</kbd> | Fold, unfold, or jump to the parent |
 
 The extension keeps the real tab strip in the same depth-first order as the tree,
-so the sidebar and the strip never disagree about where a tab sits. Dragging a
-tab in the native strip is read as "I want it here", so that tab is lifted out to
+this prevents conflict with sidebar and the strip about where a tab sits. Dragging a
+tab in the native strip is read as "I want it here" letting that tab be lifted out to
 the top level rather than snapped back.
 
 ## What Chrome won't let it do
@@ -41,9 +40,9 @@ the top level rather than snapped back.
 These are platform limits, not missing work:
 
 - **The horizontal tab strip stays.** Firefox users hide it with `userChrome.css`.
-  Chrome has no supported equivalent, so you get the tree *and* the strip.
+  Chrome has no supported equivalent, you get the tree *and* the strip.
 - **Folded tabs stay visible in the strip.** Collapsing hides children in the
-  sidebar only — Chrome has no `tabs.hide()`.
+  sidebar only - Chrome has no `tabs.hide()`.
 - **The tree resets when you quit.** Parent links live in session storage,
   because restored tabs come back with new ids that can't be matched to the old
   structure. Tabs restored after a restart come back flat.
